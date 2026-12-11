@@ -14,6 +14,8 @@
     "docs:preview": "cd docs && npx vitepress preview ./"
   },
   "dependencies": {
+    "@fontsource/inter": "^4.5.15",
+    "@fontsource/space-grotesk": "^4.5.13",
     "@fortawesome/fontawesome-svg-core": "^1.2.36",
     "@fortawesome/free-brands-svg-icons": "^6.7.2",
     "@fortawesome/free-regular-svg-icons": "^5.15.4",

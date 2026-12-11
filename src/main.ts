@@ -28,6 +28,7 @@ import BuildService               from "@/scripts/Core/BuildService";
 import StringTypeProcessor        from "@/scripts/Core/Services/TypesProcessors/StringTypeProcessor";
 
 import EnvReader                 from "@/scripts/Core/System/EnvReader";
+import ThemeService              from "@/scripts/Core/Services/Theme/ThemeService";
 import Logger                    from "@/scripts/Core/Logger";
 import Tippy                     from "@/scripts/Vue/Plugin/Libs/Tippy";
 import UnicodeArrow              from "@/components/Ui/Icons/UnicodeArrow.vue";
@@ -40,6 +41,13 @@ const pinia = createPinia();
 
 import VueLoadingOverlay from "vue-loading-overlay";
 import './assets/tailwind.css'
+
+// self-hosted fonts for the `ha-glass` theme (works without internet access)
+import '@fontsource/inter/400.css'
+import '@fontsource/inter/500.css'
+import '@fontsource/inter/600.css'
+import '@fontsource/space-grotesk/500.css'
+import '@fontsource/space-grotesk/700.css'
 
 import Vue3Tour from 'vue3-tour'
 import 'vue3-tour/dist/vue3-tour.css'
@@ -74,6 +82,7 @@ async function startApplication(): Promise<void> {
      */
     SessionStorageService.setActiveTabId();
     BuildService.registerGlobals()
+    ThemeService.applyToDocument();
 
     await bootLoader.boot();
     let vueI18nInstance = await translationsProvider.buildVueI18nInstance();

@@ -36,6 +36,7 @@ import 'tinymce/models/dom/model.min.js';
 
 /* Import a skin (can be a custom skin instead of the default) */
 import 'tinymce/skins/ui/oxide/skin.js';
+import 'tinymce/skins/ui/oxide-dark/skin.js';
 
 /* Import plugins */
 import 'tinymce/plugins/advlist';
@@ -50,11 +51,14 @@ import 'tinymce/plugins/fullscreen';
 
 /* content UI CSS is required */
 import 'tinymce/skins/ui/oxide/content.js';
+import 'tinymce/skins/ui/oxide-dark/content.js';
+import 'tinymce/skins/content/dark/content.js';
 
 /* The default content CSS can be changed or replaced with appropriate CSS for the editor content. */
 import 'tinymce/skins/content/default/content.js';
 
 import AsteriskRequired from "@/components/Form/AsteriskRequired.vue";
+import ThemeService     from "@/scripts/Core/Services/Theme/ThemeService";
 
 import {ComponentData} from "@/scripts/Vue/Types/Components/types";
 
@@ -67,8 +71,10 @@ export default {
         promotion: false,
         branding: false,
         fullscreen_native: true,
-        skin: 'oxide',
-        skin_url: 'default',
+        skin: ThemeService.isHaGlass() ? 'oxide-dark' : 'oxide',
+        // bundled skins are registered under `ui/<skin_url>/` and `content/<content_css>/`
+        skin_url: ThemeService.isHaGlass() ? 'dark' : 'default',
+        content_css: ThemeService.isHaGlass() ? 'dark' : 'default',
         plugins: 'lists link image table code lists fullscreen hr',
         /** @link https://www.tiny.cloud/docs/tinymce/latest/available-toolbar-buttons/ */
         toolbar1: "undo redo | blocks fontfamily fontsize | bold italic strikethrough underline | forecolor backcolor",

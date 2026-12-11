@@ -5,6 +5,7 @@ import {ComponentData} from "@/scripts/Vue/Types/Components/types";
 
 import Chart, {ChartConfiguration} from "chart.js/auto";
 import {shallowRef}                from "vue";
+import ThemeService                from "@/scripts/Core/Services/Theme/ThemeService";
 
 /**
  * Based on:
@@ -38,7 +39,7 @@ export default {
       );
     },
     configureChart(): void {
-      let usedFontFamily = "Poppins";
+      let usedFontFamily = ThemeService.getFontFamily("Poppins");
 
       /**
        * @description overwrite some of the default configurations for the need of this project.
@@ -46,6 +47,10 @@ export default {
        *              whole `defaults` prop is a readonly object, can only change its properties directly.
        */
       Chart.defaults.font.family = `'${usedFontFamily}'`;
+      if (ThemeService.isHaGlass()) {
+        Chart.defaults.color       = ThemeService.HA_GLASS_COLORS.textMuted;
+        Chart.defaults.borderColor = ThemeService.HA_GLASS_COLORS.gridLine;
+      }
 
       /**
        * @description registers handler which draws text inside the canvas when no data is present
@@ -73,6 +78,9 @@ export default {
             ctx.textAlign    = 'center';
             ctx.textBaseline = 'middle';
             ctx.font         = `2rem ${usedFontFamily}`;
+            if (ThemeService.isHaGlass()) {
+              ctx.fillStyle = ThemeService.HA_GLASS_COLORS.textMuted;
+            }
 
             ctx.fillText(message, width / 2, height / 2);
             ctx.restore();

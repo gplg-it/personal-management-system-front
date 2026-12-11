@@ -1,0 +1,704 @@
+/**
+ * Home Assistant "glass" theme
+ * ----------------------------
+ * Dark, glassy look matching the Home Assistant dashboard mockup.
+ *
+ * - Turned on with `VITE_THEME=ha-glass` (see `ThemeService`), which puts `theme-ha-glass` on `<html>`.
+ * - Every rule is scoped under `html.theme-ha-glass`, so with the variable empty the original look is untouched.
+ * - Styling only: no markup or behaviour is changed by this file.
+ */
+
+$ha-bg            : #05080d;
+$ha-glow-top      : #0d2c3d;
+$ha-glow-bottom   : #1b1530;
+$ha-surface       : rgba(255, 255, 255, 0.04);
+$ha-surface-hover : rgba(255, 255, 255, 0.07);
+$ha-surface-solid : #0c131c; // opaque, for layers that sit above content (modals, dropdowns, right sidebar)
+$ha-border        : rgba(255, 255, 255, 0.08);
+$ha-border-strong : rgba(255, 255, 255, 0.14);
+$ha-text          : #e6edf5;
+$ha-text-muted    : #94a3b8;
+$ha-accent        : #7dd3fc;
+$ha-accent-solid  : #38bdf8;
+$ha-accent-hover  : #7dd3fc;
+$ha-on-accent     : #05080d;
+$ha-danger        : #f87171;
+$ha-success       : #4ade80;
+$ha-warning       : #fbbf24;
+$ha-radius-card   : 22px;
+$ha-radius-ctrl   : 12px;
+$ha-font-body     : "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+$ha-font-heading  : "Space Grotesk", "Inter", system-ui, sans-serif;
+
+html.theme-ha-glass {
+  color-scheme: dark;
+  background: $ha-bg;
+
+  /* ---------------------------------------------------------------- base */
+
+  body {
+    color: $ha-text;
+    background:
+      radial-gradient(1100px 560px at 90% -8%, $ha-glow-top 0%, rgba(5, 8, 13, 0) 60%),
+      radial-gradient(900px 500px at -5% 105%, $ha-glow-bottom 0%, rgba(5, 8, 13, 0) 55%),
+      $ha-bg;
+    background-attachment: fixed;
+  }
+
+  // the original sets `* { font-family: Poppins !important }`, this selector is more specific
+  body, body * {
+    font-family: $ha-font-body !important;
+  }
+
+  h1, h2, h3, h4, .page-title, .text-2xl, .text-3xl, .text-4xl {
+    font-family: $ha-font-heading !important;
+    letter-spacing: -0.01em;
+  }
+
+  a, .router-link-active {
+    color: $ha-accent;
+  }
+
+  ::selection {
+    background: rgba(56, 189, 248, 0.35);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid $ha-accent;
+    outline-offset: 2px;
+  }
+
+  hr {
+    border-color: $ha-border;
+  }
+
+  /* --------------------------------------------------------- scrollbars */
+
+  * {
+    scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+  }
+
+  ::-webkit-scrollbar-thumb,
+  ::-webkit-scrollbar-thumb:horizontal {
+    background: rgba(255, 255, 255, 0.18) !important;
+    border-radius: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent !important;
+  }
+
+  /* ------------------------------------------------ tailwind utilities */
+
+  .bg-white,
+  .bg-gray-50,
+  .bg-gray-100,
+  .dark\:bg-gray-800,
+  .dark\:bg-gray-900 {
+    background-color: transparent;
+  }
+
+  .bg-gray-200, .bg-gray-300 {
+    background-color: $ha-surface-hover;
+  }
+
+  .text-black,
+  .text-gray-900,
+  .text-gray-800,
+  .text-gray-700,
+  .dark\:text-white {
+    color: $ha-text;
+  }
+
+  .text-gray-600,
+  .text-gray-500,
+  .text-gray-400,
+  .gray-text {
+    color: $ha-text-muted;
+  }
+
+  .text-blue-500, .text-blue-600, .text-blue-700 {
+    color: $ha-accent;
+  }
+
+  .border,
+  .border-b,
+  .border-t,
+  .border-l,
+  .border-r,
+  [class*="border-gray-"] {
+    border-color: $ha-border;
+  }
+
+  .shadow, .shadow-md, .shadow-lg, .shadow-xl {
+    box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.8);
+  }
+
+  /* ------------------------------------------------------------- layout */
+
+  .logged-in-user-layout,
+  .logged-in-user-layout .wrapper,
+  .logged-in-user-layout .main {
+    background: transparent !important;
+    color: $ha-text;
+  }
+
+  .left-sidebar {
+    background: rgba(8, 13, 20, 0.72) !important;
+    border-right: 1px solid $ha-border;
+    backdrop-filter: blur(18px);
+    color: $ha-text;
+
+    .logo {
+      border-color: $ha-border !important;
+    }
+
+    .left-sidebar-item {
+      color: $ha-text;
+      border-radius: $ha-radius-ctrl;
+      transition: background-color .2s ease;
+
+      &:hover {
+        background: $ha-surface-hover;
+      }
+
+      &.active, &.router-link-active {
+        background: rgba(56, 189, 248, 0.14);
+        color: #fff;
+      }
+    }
+
+    .l0, .l1, .title, .icon, svg {
+      color: inherit;
+    }
+
+    .sidebar-single-dropdown-menu-element,
+    .single-menu-element {
+      color: $ha-text-muted;
+
+      &:hover, &.router-link-active {
+        color: $ha-accent;
+      }
+    }
+  }
+
+  .navbar {
+    background: rgba(8, 13, 20, 0.6) !important;
+    border-color: $ha-border !important;
+    backdrop-filter: blur(18px);
+    color: $ha-text;
+
+    svg, .text-xl, .text-gray-500 {
+      color: $ha-text;
+    }
+
+    // `LineAwesome.vue` sets `--fill` inline, so the path colour is forced here
+    .line-awesome-icon-wrapper path {
+      fill: $ha-text !important;
+    }
+
+    .navbar-search input {
+      background: $ha-surface !important;
+      border: 1px solid $ha-border !important;
+      color: $ha-text;
+
+      &::placeholder {
+        color: $ha-text-muted;
+      }
+    }
+  }
+
+  .footer-bar {
+    color: $ha-text-muted;
+    border-color: $ha-border;
+  }
+
+  /* -------------------------------------------------------------- cards */
+
+  // content blocks: the original uses `bg-white rounded-lg` panels
+  .main .bg-white,
+  .main .rounded-lg.p-4,
+  .widget,
+  .simple-table,
+  .accordion {
+    background: $ha-surface;
+    border: 1px solid $ha-border;
+    border-radius: $ha-radius-card;
+    transition: box-shadow .25s ease, border-color .25s ease;
+  }
+
+  // nested panels should not double up the glass
+  .main .bg-white .bg-white,
+  .main .bg-white .simple-table,
+  .main .bg-white .accordion {
+    background: transparent;
+    border: 0;
+  }
+
+  .main .bg-white:hover {
+    border-color: rgba(125, 211, 252, 0.28);
+    box-shadow: 0 0 0 1px rgba(125, 211, 252, 0.12), 0 12px 30px -16px rgba(56, 189, 248, 0.35);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .main .bg-white, .widget, .simple-table, .accordion {
+      transition: none;
+    }
+  }
+
+  /* -------------------------------------------------------------- forms */
+
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea,
+  .floating-input,
+  .multiselect,
+  .form-input,
+  .form-select,
+  .form-textarea {
+    background-color: $ha-surface !important;
+    border-color: $ha-border-strong !important;
+    color: $ha-text !important;
+    border-radius: $ha-radius-ctrl;
+
+    &::placeholder {
+      color: $ha-text-muted !important;
+    }
+
+    &:focus, &:focus-within {
+      border-color: $ha-accent !important;
+      box-shadow: 0 0 0 3px rgba(125, 211, 252, 0.18) !important;
+    }
+  }
+
+  .floating-input .multiselect {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .floating-input input,
+  .floating-input select,
+  .floating-input textarea {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .floating-input label,
+  .label {
+    color: $ha-text-muted;
+  }
+
+  // date / time pickers render their icon dark by default
+  input[type="date"]::-webkit-calendar-picker-indicator,
+  input[type="datetime-local"]::-webkit-calendar-picker-indicator,
+  input[type="time"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.85);
+  }
+
+  input[type="checkbox"], input[type="radio"] {
+    accent-color: $ha-accent-solid;
+  }
+
+  .multiselect-dropdown,
+  .multiselect-options {
+    background: $ha-surface-solid !important;
+    border-color: $ha-border-strong !important;
+    color: $ha-text;
+  }
+
+  .multiselect-option.is-pointed {
+    background: $ha-surface-hover !important;
+    color: #fff !important;
+  }
+
+  .multiselect-option.is-selected {
+    background: $ha-accent-solid !important;
+    color: $ha-on-accent !important;
+  }
+
+  .multiselect-single-label, .multiselect-placeholder {
+    color: $ha-text;
+  }
+
+  /* ------------------------------------------------------------ buttons */
+
+  .bg-blue-500, .bg-blue-600, .bg-blue-700,
+  .hover\:bg-blue-600:hover, .hover\:bg-blue-700:hover {
+    background-color: $ha-accent-solid !important;
+    color: $ha-on-accent !important;
+
+    svg, span {
+      color: $ha-on-accent !important;
+    }
+  }
+
+  button.bg-blue-500:hover, a.bg-blue-500:hover, .bg-blue-500.cursor-pointer:hover {
+    background-color: $ha-accent-hover !important;
+  }
+
+  .bg-blue-500, .bg-red-500, .bg-green-500, .bg-gray-500,
+  .medium-button-with-icon, .button {
+    border-radius: $ha-radius-ctrl !important;
+  }
+
+  .bg-red-500 {
+    background-color: $ha-danger !important;
+    color: $ha-on-accent !important;
+  }
+
+  .bg-green-500 {
+    background-color: $ha-success !important;
+    color: $ha-on-accent !important;
+  }
+
+  .bg-gray-500 {
+    background-color: rgba(255, 255, 255, 0.12) !important;
+    color: $ha-text !important;
+  }
+
+  /* --------------------------------------------------------------- tabs */
+
+  // `Tabs.vue` colours its labels with scoped styles; the active tab is matched the same way it does it
+  .tabs ul > li > label,
+  .tabs ul > li > label svg {
+    color: $ha-text-muted !important;
+    fill: $ha-text-muted !important;
+  }
+
+  .tabs ul > li > label:hover {
+    color: $ha-text !important;
+  }
+
+  @for $i from 1 through 20 {
+    .tabs input[name^="tab-control"]:nth-of-type(#{$i}):checked ~ ul > li:nth-child(#{$i}) > label,
+    .tabs input[name^="tab-control"]:nth-of-type(#{$i}):checked ~ ul > li:nth-child(#{$i}) > label svg {
+      color: $ha-accent !important;
+      fill: $ha-accent !important;
+    }
+
+    .tabs input[name^="tab-control"]:nth-of-type(#{$i}):checked ~ ul > li:nth-child(#{$i}) > label > .tab-text-with-icon {
+      border-bottom-color: $ha-accent !important;
+    }
+  }
+
+  .tab-list-element {
+    color: $ha-text-muted;
+
+    &:hover {
+      color: $ha-text;
+    }
+
+    &.active, &.text-blue-500, .text-blue-500 {
+      color: $ha-accent;
+    }
+  }
+
+  /* ------------------------------------------------------------- tables */
+
+  table, .table {
+    color: $ha-text;
+    background: transparent;
+
+    thead th, thead td {
+      color: $ha-text-muted;
+      background: transparent;
+      border-color: $ha-border !important;
+    }
+
+    td, th {
+      border-color: $ha-border !important;
+    }
+
+    tbody tr:hover {
+      background: $ha-surface-hover !important;
+    }
+  }
+
+  .PaginationControl .Control {
+    fill: $ha-text;
+  }
+
+  /* ---------------------------------------------- dropdowns / overlays */
+
+  .dropdown-content,
+  .dropdown .dropdown-content {
+    background: $ha-surface-solid !important;
+    border: 1px solid $ha-border-strong !important;
+    border-radius: $ha-radius-ctrl;
+    color: $ha-text;
+
+    .dropdown-item {
+      color: $ha-text !important;
+      background-color: transparent !important;
+
+      &:hover {
+        background: $ha-surface-hover !important;
+      }
+    }
+  }
+
+  .modal-body {
+    background: $ha-surface-solid !important;
+    border: 1px solid $ha-border-strong !important;
+    border-radius: $ha-radius-card !important;
+    color: $ha-text !important;
+  }
+
+  .modal-backdrop {
+    background-color: rgba(2, 4, 8, 0.7);
+    backdrop-filter: blur(4px);
+  }
+
+  .right-sidebar {
+    background: $ha-surface-solid !important;
+    border-left: 1px solid $ha-border-strong;
+    color: $ha-text;
+  }
+
+  .tippy-box {
+    background: $ha-surface-solid;
+    border: 1px solid $ha-border-strong;
+    color: $ha-text;
+  }
+
+  #nprogress .bar {
+    background: $ha-accent-solid !important;
+  }
+
+  /* ----------------------------------------------------------- calendar */
+
+  .tui-full-calendar-layout,
+  .tui-full-calendar-dayname-layout,
+  .tui-full-calendar-timegrid-container,
+  .tui-full-calendar-month-dayname {
+    background-color: transparent !important;
+    color: $ha-text;
+  }
+
+  .tui-full-calendar-dayname,
+  .tui-full-calendar-dayname-date-area,
+  .tui-full-calendar-timegrid-hour,
+  .tui-full-calendar-month-dayname-item {
+    color: $ha-text-muted !important;
+  }
+
+  .tui-full-calendar-dayname-date {
+    color: $ha-text !important;
+  }
+
+  .tui-full-calendar-timegrid-gridline,
+  .tui-full-calendar-timegrid-gridline-half,
+  .tui-full-calendar-weekday-grid-line,
+  .tui-full-calendar-time-date,
+  .tui-full-calendar-dayname-container,
+  .tui-full-calendar-dayname-layout,
+  .tui-full-calendar-panel-resizer,
+  .tui-full-calendar-month-week-item,
+  .tui-full-calendar-vlayout-area {
+    border-color: $ha-border !important;
+  }
+
+  .tui-full-calendar-timegrid-left,
+  .tui-full-calendar-timegrid-timezone,
+  .tui-full-calendar-timegrid-timezone-label-container,
+  .tui-full-calendar-allday-left,
+  .tui-full-calendar-dayname-leftmargin,
+  .tui-full-calendar-left,
+  .tui-full-calendar-left-content {
+    background-color: transparent !important;
+    color: $ha-text-muted !important;
+    border-color: $ha-border !important;
+  }
+
+  .tui-full-calendar-splitter {
+    background-color: $ha-border !important;
+    border-color: $ha-border !important;
+  }
+
+  .tui-full-calendar-holiday-sun .tui-full-calendar-dayname-date,
+  .tui-full-calendar-holiday-sun {
+    color: $ha-danger !important;
+  }
+
+  .tui-full-calendar-today,
+  .tui-full-calendar-weekday-grid-line.tui-full-calendar-today {
+    background-color: rgba(56, 189, 248, 0.08) !important;
+  }
+
+  .tui-full-calendar-floating-layer,
+  .tui-full-calendar-popup-container {
+    background: $ha-surface-solid !important;
+    border-color: $ha-border-strong !important;
+    color: $ha-text;
+  }
+
+  /* ------------------------------------------------ admin template (light mode rules) */
+
+  // the layout keeps `data-background="light"` etc.; these neutralise the template's white surfaces
+  [data-background="light"] {
+    color: $ha-text;
+
+    code, pre {
+      background-color: $ha-surface-hover;
+    }
+
+    .tabs, .tabs .tab, .tabs .tab-content,
+    .tabs .tab.tab-underline,
+    .tabs .tab.tab-underline.tab-active:not(:disabled),
+    .tabs .tab.tab-underline:hover:not(:disabled) {
+      background-color: transparent;
+      color: $ha-text;
+      border-color: transparent;
+    }
+
+    .tabs .tab:hover:not(:disabled) {
+      background-color: $ha-surface-hover;
+    }
+
+    .tabs .tab.tab-active:not(:disabled) {
+      background-color: $ha-accent-solid;
+      color: $ha-on-accent;
+    }
+
+    .dropdown .dropdown-title {
+      background-color: transparent;
+      color: $ha-text;
+    }
+
+    .table thead tr th {
+      color: $ha-text-muted;
+      border-color: $ha-border;
+    }
+
+    .table tbody tr td {
+      border-color: $ha-border;
+    }
+
+    .table.striped tbody tr:nth-child(odd) td {
+      background-color: transparent;
+    }
+
+    .table.striped tbody tr:nth-child(2n) td {
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    .rc-slider-rail {
+      background-color: $ha-border-strong;
+    }
+  }
+
+  [data-background="light"].modal .modal-content,
+  [data-background="light"].modal .modal-header,
+  [data-background="light"].modal .modal-footer {
+    background-color: $ha-surface-solid;
+    color: $ha-text;
+    border-color: $ha-border;
+  }
+
+  [data-left-sidebar="light"] .left-sidebar-1,
+  [data-collapsed="true"][data-left-sidebar="light"] .left-sidebar-1 ul > li:not(.l0),
+  [data-collapsed="true"][data-left-sidebar="light"] .left-sidebar-1 ul > li ul {
+    background-color: rgba(8, 13, 20, 0.92);
+    border-color: $ha-border;
+    color: $ha-text;
+  }
+
+  [data-left-sidebar="light"] .left-sidebar-title:before {
+    background-color: $ha-border;
+  }
+
+  [data-right-sidebar="light"] .right-sidebar {
+    background-color: $ha-surface-solid;
+    color: $ha-text;
+  }
+
+  /* ------------------------------------------------------ module blocks */
+
+  // tabs container (`Tabs.vue`)
+  .tabs:not(.tabs-no-bg) {
+    background: $ha-surface !important;
+    border: 1px solid $ha-border;
+    border-radius: $ha-radius-card;
+  }
+
+  .tabs .content section h2 {
+    color: $ha-accent;
+  }
+
+  // "About" accordion (`Accordion.vue`)
+  .accordion {
+    h1, h2 {
+      color: $ha-accent;
+      background-color: transparent;
+    }
+
+    p {
+      color: $ha-text-muted;
+    }
+  }
+
+  // information / warning blocks
+  .information-block, .warning-block, [class*="info-block"] {
+    background: rgba(56, 189, 248, 0.06);
+    border-color: rgba(125, 211, 252, 0.3);
+    color: $ha-text;
+  }
+
+  .calendars-list {
+    background: $ha-surface !important;
+    border-radius: $ha-radius-ctrl;
+    color: $ha-text;
+  }
+
+  // loading overlay (vue-loading-overlay)
+  .vld-overlay .vld-background {
+    background: rgba(5, 8, 13, 0.7) !important;
+    backdrop-filter: blur(2px);
+  }
+
+  .vld-overlay .vld-icon svg {
+    stroke: $ha-accent;
+  }
+
+  // progress bars (`ProgressBar.vue`)
+  .bar-wrapper {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  // rich text editor frame
+  .tox.tox-tinymce {
+    border-color: $ha-border-strong;
+    border-radius: $ha-radius-ctrl;
+  }
+
+  /* ---------------------------------------------- security (login etc.) */
+
+  #__next {
+    color: $ha-text;
+
+    small, p, label, span {
+      color: inherit;
+    }
+
+    .text-blue-500 {
+      color: $ha-accent;
+    }
+
+    .background {
+      background:
+        radial-gradient(800px 500px at 20% 10%, rgba(56, 189, 248, 0.22) 0%, rgba(5, 8, 13, 0) 60%),
+        radial-gradient(700px 520px at 80% 100%, rgba(124, 58, 237, 0.22) 0%, rgba(5, 8, 13, 0) 60%),
+        $ha-bg !important;
+      border-right: 1px solid $ha-border;
+    }
+
+    .bg-white {
+      background: transparent;
+    }
+  }
+}

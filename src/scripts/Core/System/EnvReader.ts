@@ -21,6 +21,7 @@ export default class EnvReader {
     static readonly ENV_KEY_VITE_MESSAGE_BAR_TEXT              = "VITE_MESSAGE_BAR_TEXT";
     static readonly ENV_KEY_VITE_MESSAGE_BAR_TYPE              = "VITE_MESSAGE_BAR_TYPE";
     static readonly ENV_KEY_VITE_IS_DEMO                       = "VITE_IS_DEMO";
+    static readonly ENV_KEY_VITE_THEME                         = "VITE_THEME";
 
     static readonly VITE_PREFILLED_LOGIN_CREDENTIALS_EMAIL    = "VITE_PREFILLED_LOGIN_CREDENTIALS_EMAIL";
     static readonly VITE_PREFILLED_LOGIN_CREDENTIALS_PASSWORD = "VITE_PREFILLED_LOGIN_CREDENTIALS_PASSWORD";
@@ -176,6 +177,13 @@ export default class EnvReader {
      */
     public static getGoogleTagId(): string {
         return import.meta.env[EnvReader.ENV_KEY_VUE_APP_VITE_GOOGLE_TAG_ID] ?? "" as string;
+    }
+
+    /**
+     * @description name of the visual theme; empty means the original look
+     */
+    public static getTheme(): string {
+        return (import.meta.env[EnvReader.ENV_KEY_VITE_THEME] ?? "" as string).trim();
     }
 
     /**

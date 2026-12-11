@@ -22,6 +22,9 @@
 
 @import "module/notes";
 
+// optional themes, scoped to `html.theme-<name>` (see ThemeService)
+@import "theme/ha-glass";
+
 .router-link-active {
   @apply text-blue-500
 }
